@@ -4,11 +4,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ACT.Infrastructure.Service
 {
-    public class AccountGroupGroupService : IAccountGroupService
+    public class AccountGroupService : IAccountGroupService
     {
         private readonly DataContext _context;
 
-        public AccountGroupGroupService(DataContext context)
+        public AccountGroupService(DataContext context)
         {
             _context = context;
         }

@@ -1,15 +1,17 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using ACT.Domain.IService;
+using Microsoft.AspNetCore.Mvc;
 
 namespace ACT.Api.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class AccountGroupController : ControllerBase  // ← تغییر به ControllerBase
+
+    public class AccountGroupController(IAccountGroupService bll) : BaseController<IAccountGroupService>(bll)
     {
+
         [HttpGet]
         public IActionResult GetAll()
         {
-            // اینجا منطق کسب‌وکار را می‌نویسید
             return Ok(new { Message = "Account Groups API is working!" });
         }
 
