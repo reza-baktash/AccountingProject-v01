@@ -1,4 +1,4 @@
-using ACT.Domain.IService;
+﻿using ACT.Domain.IService;
 using ACT.Infrastructure;
 using ACT.Infrastructure.Service;
 using Microsoft.EntityFrameworkCore;
@@ -9,7 +9,22 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-//builder.Services.AddOpenApi();
+
+
+#region Cors
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("CorsPolicy", policy =>
+    {
+        policy
+            .AllowAnyOrigin() // هر آدرس مجاز است
+            .AllowAnyHeader()
+            .AllowAnyMethod(); // GET, POST, PUT, DELETE
+    });
+});
+
+
+#endregion
 
 builder.Services.AddDbContext<DataContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
@@ -18,6 +33,7 @@ builder.Services.AddScoped<IAccountGroupService, AccountGroupService>();
 
 var app = builder.Build();
 
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -25,6 +41,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseRouting();
+
+app.UseCors("CorsPolicy");
 
 app.UseAuthorization();
 

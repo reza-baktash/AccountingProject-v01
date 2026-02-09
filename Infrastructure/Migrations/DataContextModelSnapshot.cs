@@ -28,14 +28,29 @@ namespace ACT.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<int>("AccountLevelCode")
+                        .HasColumnType("int");
+
                     b.Property<int>("Code")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("CreationDateTime")
+                    b.Property<DateTime?>("CreationDateTime")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime>("ModificationDateTime")
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsComparative")
+                        .HasColumnType("bit");
+
+                    b.Property<byte>("LevelCode")
+                        .HasColumnType("tinyint");
+
+                    b.Property<DateTime?>("ModificationDateTime")
                         .HasColumnType("datetime2");
+
+                    b.Property<short?>("ParentCode")
+                        .HasColumnType("smallint");
 
                     b.Property<Guid?>("ParentID")
                         .HasColumnType("uniqueidentifier");
@@ -44,6 +59,10 @@ namespace ACT.Infrastructure.Migrations
                         .IsRequired()
                         .HasMaxLength(250)
                         .HasColumnType("nvarchar(250)");
+
+                    b.Property<string>("TitleLatin")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
 
                     b.HasKey("ID");
 

@@ -1,4 +1,5 @@
 ﻿using ACT.AccountGroups;
+using Domain.Dto;
 
 namespace ACT.Domain.IService
 {
@@ -6,7 +7,7 @@ namespace ACT.Domain.IService
     {
         Task<AccountGroup> GetByIdAsync(Guid id);
         Task<AccountGroup> GetByCodeAsync(int code);
-        Task<IEnumerable<AccountGroup>> GetAllAsync();
+        Task<List<AccountGroupDto>> GetTreeAsync();
         Task AddAsync(AccountGroup data);
         Task UpdateAsync(AccountGroup data);
         Task DeleteAsync(AccountGroup data);

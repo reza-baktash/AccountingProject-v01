@@ -1,18 +1,20 @@
 ﻿using ACT.Domain.IService;
 using Microsoft.AspNetCore.Mvc;
+using System.Threading.Tasks;
 
 namespace ACT.Api.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/[controller]/[action]")]
 
     public class AccountGroupController(IAccountGroupService bll) : BaseController<IAccountGroupService>(bll)
     {
 
         [HttpGet]
-        public IActionResult GetAll()
+        public async Task<IActionResult> GetAll()
         {
-            return Ok(new { Message = "Account Groups API is working!" });
+            var result = await bll.GetTreeAsync();
+            return Ok(result);
         }
 
         [HttpGet("{id}")]
